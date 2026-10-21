@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>把七千个文件搬上 GitHub：研究仓库整理与数据安全 - 必治的日常小站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AAA 分子筛选项目终于完整归档到 GitHub。7000+ 文件、3GB 轨迹大文件的取舍、私有仓库与凭据扫描——一晚的研究仓库整理记录。">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.9;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #00ff88;
+      text-decoration: none;
+      margin-bottom: 30px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+      transform: translateX(-5px);
+    }
+
+    .article-header {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+    }
+
+    .date {
+      font-size: 13px;
+      color: #00ff88;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.4;
+      background: linear-gradient(135deg, #00ff88, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 16px;
+    }
+
+    .content {
+      padding: 30px 0;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #00ff88;
+      margin: 40px 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+    }
+
+    h3 {
+      font-size: 18px;
+      color: #00aaff;
+      margin: 25px 0 15px 0;
+    }
+
+    p {
+      color: #b0b0b0;
+      margin-bottom: 15px;
+    }
+
+    strong {
+      color: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: rgba(15, 15, 15, 0.8);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 255, 136, 0.15);
+    }
+
+    th {
+      background: rgba(0, 255, 136, 0.1);
+      color: #00ff88;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+      color: #b0b0b0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    ul, ol {
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+
+    li {
+      color: #b0b0b0;
+      margin-bottom: 10px;
+    }
+
+    li strong {
+      color: #00ff88;
+    }
+
+    blockquote {
+      background: rgba(0, 255, 136, 0.05);
+      border-left: 4px solid #00ff88;
+      padding: 20px 25px;
+      margin: 20px 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    blockquote p {
+      color: #fff;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-box {
+      background: rgba(0, 170, 255, 0.05);
+      border: 1px solid rgba(0, 170, 255, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .highlight-box h4 {
+      color: #00aaff;
+      margin-bottom: 10px;
+    }
+
+    .warn-box {
+      background: rgba(255, 100, 100, 0.05);
+      border: 1px solid rgba(255, 100, 100, 0.25);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .warn-box h4 {
+      color: #ff6b6b;
+      margin-bottom: 10px;
+    }
+
+    code {
+      background: rgba(0, 255, 136, 0.1);
+      color: #00ff88;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 255, 136, 0.2);
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #00ff88;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 26px;
+      }
+
+      body {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← 返回生活博客</a>
+
+    <article>
+      <header class="article-header">
+        <div class="date">2026.10.21 · 研究日志</div>
+        <h1>把七千个文件搬上 GitHub：研究仓库整理与数据安全</h1>
+        <p class="subtitle">拖了很久的一件事，终于做完了</p>
+      </header>
+
+      <div class="content">
+        <h2>为什么一直拖着</h2>
+        <p>
+          AAA 分子筛选这个项目（分子对接 + MD + MM/GBSA，目前在审）从夏天做到秋天，工作区里越堆越多：脚本、冻结数据、基准测试、投稿材料、发布候选包……到最后本地已经有 <strong>7000 多个文件</strong>，而 GitHub 上的远端仓库还停留在最初的一个提交。
+        </p>
+        <p>
+          一直拖着没传，理由说出来很普通：文件太多太乱，怕传错；里面有未发表的手稿，怕泄露；还有些几十 GB 的模拟轨迹，不知道怎么处理。今晚下定决心，一次性把这件事做完。
+        </p>
+
+        <h2>第一个坎：3GB 的大文件</h2>
+        <p>
+          推送前先做了一次体检，发现历史提交里混进了 <strong>19 个 .frc 轨迹文件，加起来大约 3GB</strong>，单个最大的 224MB——而 GitHub 单文件硬上限是 100MB，直接推必然被拒。
+        </p>
+        <p>
+          处理方式其实很符合这个项目本来的规矩：<code>.gitignore</code> 里早就排除了 <code>*.dcd</code>、<code>*.nc</code> 这类轨迹文件，<code>*.frc</code> 只是漏网之鱼。于是补上规则、把这些大文件从提交历史里剔除——<strong>文件本身还在本地硬盘，一个字节都没删</strong>，只是不进 git。以后正式发表时，这类原始大数据按数据可用性声明走 Zenodo 存档，这才是它们该待的地方。
+        </p>
+
+        <blockquote>
+          <p>仓库放代码和小数据，原始轨迹放存档库。</p>
+          <p>分开存放，各自安好，可复现性反而更清晰。</p>
+        </blockquote>
+
+        <h2>数据安全：不能泄露是底线</h2>
+        <p>
+          手稿还在审，仓库必须是<strong>私有</strong>的。推送前后做了几件事确认安全：
+        </p>
+        <ul>
+          <li><strong>可见性核查</strong>：用未登录的方式访问仓库地址，返回 404——对外完全不可见；</li>
+          <li><strong>凭据扫描</strong>：对全部待推送内容扫了一遍密钥、令牌、密码、私钥的常见模式，零命中；</li>
+          <li><strong>大文件复核</strong>：确认历史里不再有超限文件，剩余最大的是一个 36MB 的软件依赖库；</li>
+          <li><strong>误建仓库清理</strong>：排查权限时误建的一个空仓库，记录在手，删掉它。</li>
+        </ul>
+
+        <div class="highlight-box">
+          <h4>最终状态</h4>
+          <p>7100+ 文件、11 次提交，全部推送到私有仓库；本地工作区干净无遗留。仓库只对自己可见，等文章接收后再考虑公开。</p>
+        </div>
+
+        <h2>第二个坎：认证折腾了一晚上</h2>
+        <p>
+          本来以为是点点鼠标的事，结果本机存的令牌是<strong>只读权限</strong>，能看不能推；走设备授权流程，浏览器又卡在谷歌登录的跳转里转不出来。绕了一圈，最后是 <strong>SSH 密钥</strong>解决的：本机生成一对密钥，公钥加到 GitHub 账户，一次通过。
+        </p>
+        <p>
+          教训记下来：<strong>SSH 才是推送的正道</strong>，令牌权限给多少是个玄学，设备授权依赖浏览器状态更不靠谱。以后再换新电脑，第一件事就是配 SSH key。
+        </p>
+
+        <h2>收尾</h2>
+        <p>
+          做完已经是深夜。看着 GitHub 上整整齐齐的提交历史——从第一次基线提交，到 Vinardo 回顾性基准、交叉评审修正、可复现性发布候选，再到今天的归档快照——这个项目的来龙去脉终于有了一个完整的、可以随时回退的家。
+        </p>
+        <p>
+          剩下的就是等审稿消息了。焦虑归焦虑，仓库归仓库，今晚至少这一件事是踏实的。
+        </p>
+      </div>
+
+      <div class="footer">
+        © 2026 魏必治 · <a href="index.html">小站首页</a> · <a href="../index.html">学术主站</a>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
