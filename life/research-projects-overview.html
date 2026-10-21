@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>研究项目地图：我手上这十件事 - 必治的日常小站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="把目前手上推进的研究项目摊开看一遍：已发表、在审、已开源、撰写中——给自己也给别人一张地图。">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.9;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #00ff88;
+      text-decoration: none;
+      margin-bottom: 30px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+      transform: translateX(-5px);
+    }
+
+    .article-header {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+    }
+
+    .date {
+      font-size: 13px;
+      color: #00ff88;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.4;
+      background: linear-gradient(135deg, #00ff88, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 16px;
+    }
+
+    .content {
+      padding: 30px 0;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #00ff88;
+      margin: 40px 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+    }
+
+    p {
+      color: #b0b0b0;
+      margin-bottom: 15px;
+    }
+
+    strong {
+      color: #fff;
+    }
+
+    ul {
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+
+    li {
+      color: #b0b0b0;
+      margin-bottom: 10px;
+    }
+
+    li strong {
+      color: #00ff88;
+    }
+
+    blockquote {
+      background: rgba(0, 255, 136, 0.05);
+      border-left: 4px solid #00ff88;
+      padding: 20px 25px;
+      margin: 20px 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    blockquote p {
+      color: #fff;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj {
+      background: rgba(15, 15, 15, 0.9);
+      border: 1px solid rgba(0, 255, 136, 0.15);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 14px 0;
+    }
+
+    .proj h3 {
+      font-size: 17px;
+      color: #fff;
+      margin: 0 0 6px 0;
+    }
+
+    .proj .meta {
+      font-size: 13px;
+      color: #00ff88;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .proj p {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .proj a {
+      color: #00aaff;
+      text-decoration: none;
+    }
+
+    .proj a:hover {
+      text-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+    }
+
+    .footer {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 255, 136, 0.2);
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: #00ff88;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 26px;
+      }
+
+      body {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← 返回生活博客</a>
+
+    <article>
+      <header class="article-header">
+        <div class="date">2026.10.21 · 研究日志</div>
+        <h1>研究项目地图：我手上这十件事</h1>
+        <p class="subtitle">摊开来，给自己也给别人一张地图</p>
+      </header>
+
+      <div class="content">
+        <p>
+          趁着把研究仓库整理上 GitHub 的机会，把目前手上在推进的项目完整地盘了一遍。数了数，一共十件。按状态分组记下来——以后每过一阵子就回来更新这张地图。
+        </p>
+
+        <h2>✦ 已发表</h2>
+
+        <div class="proj">
+          <h3>EVAR 选择偏倚：破裂腹主动脉瘤观察性研究里的「幸存者」问题</h3>
+          <div class="meta">系统评价与 Meta 分析 · 已发表</div>
+          <p>破裂肾下腹主动脉瘤 EVAR 与开放修复的观察性比较中，血流动力学选择偏倚有多大。发在 <em>Annals of Vascular Surgery</em>。</p>
+          <p><a href="https://doi.org/10.1016/j.avsg.2026.08.042" target="_blank" rel="noopener">doi:10.1016/j.avsg.2026.08.042 →</a></p>
+        </div>
+
+        <h2>✦ 在审 / 修回中</h2>
+
+        <div class="proj">
+          <h3>MMP-9 / NLRP3 抑制剂计算筛选</h3>
+          <div class="meta">分子对接 + MD + MM/GBSA · 腹主动脉瘤 · 在审</div>
+          <p>从虚拟筛选到分子动力学、MM/GBSA 自由能，再到 ChEMBL 回顾性基准和可复现性发布流程。仓库已整理归档（私有，发表后公开）。</p>
+        </div>
+
+        <div class="proj">
+          <h3>桡动脉置管穿刺引导技术网状 Meta 分析</h3>
+          <div class="meta">系统评价与网状 Meta 分析 · Anaesthesia 在审</div>
+          <p>成人桡动脉置管不同穿刺引导技术的成功率与安全性比较，PROSPERO 注册，含 RoB2 与 ROBMEN 评估。</p>
+        </div>
+
+        <div class="proj">
+          <h3>经脐单孔对比传统多孔腹腔镜治疗小儿急性阑尾炎</h3>
+          <div class="meta">更新 Meta 分析 · 3789 例 · 修回中</div>
+          <p>有效性、安全性与应激反应的深度评估，已完成一轮审稿意见回复。</p>
+        </div>
+
+        <h2>✦ 代码已开源（GitHub）</h2>
+
+        <div class="proj">
+          <h3>儿童肺炎胸片 AI 诊断</h3>
+          <div class="meta">防泄漏深度学习 · Python</div>
+          <p>专门处理数据泄漏问题的儿科肺炎胸片诊断流程，含独立域偏移评估与溯源审计。</p>
+          <p><a href="https://github.com/Bizhi-Wei/chest-radiographs" target="_blank" rel="noopener">github.com/Bizhi-Wei/chest-radiographs →</a></p>
+        </div>
+
+        <div class="proj">
+          <h3>直肠癌 nCRT 免疫评分 Meta 分析</h3>
+          <div class="meta">转录组十队列 · R 可复现流程</div>
+          <p>局部晚期直肠癌新辅助放化疗前干扰素 / 细胞毒性免疫评分与疗效的关系，十队列转录组汇总。</p>
+          <p><a href="https://github.com/Bizhi-Wei/larc-ncrt-ifn-meta" target="_blank" rel="noopener">github.com/Bizhi-Wei/larc-ncrt-ifn-meta →</a></p>
+        </div>
+
+        <div class="proj">
+          <h3>血管活性药停药记录测量研究</h3>
+          <div class="meta">EHR 数据 · 冻结源数据与图形汇总</div>
+          <p>电子病历中「记录的血管活性药停药」这一测量的可靠性研究，源数据已冻结归档。</p>
+          <p><a href="https://github.com/Bizhi-Wei/recorded-vasopressor-cessation" target="_blank" rel="noopener">github.com/Bizhi-Wei/recorded-vasopressor-cessation →</a></p>
+        </div>
+
+        <div class="proj">
+          <h3>MIMIC-IV 术后 AKI 动态预测</h3>
+          <div class="meta">重症数据库 · 动态预测模型</div>
+          <p>基于 MIMIC-IV 的术后急性肾损伤动态预测，从数据清洗到模型评估的完整流程。</p>
+          <p><a href="https://github.com/Bizhi-Wei/postoperative-aki-dynamic-prediction" target="_blank" rel="noopener">github.com/Bizhi-Wei/postoperative-aki-dynamic-prediction →</a></p>
+        </div>
+
+        <h2>✦ 撰写中 / 概念阶段</h2>
+
+        <div class="proj">
+          <h3>急诊非典型急性冠脉综合征综述</h3>
+          <div class="meta">叙述性综述 · 撰写中</div>
+          <p>早期识别与诊疗延误防控的研究进展，初稿和流程图已有雏形。</p>
+        </div>
+
+        <div class="proj">
+          <h3>股动脉术后压迫装置</h3>
+          <div class="meta">医疗器械概念 · 无源搏动反馈</div>
+          <p>一种悬桥式股动脉压迫装置的概念设计，还在纸面阶段。</p>
+        </div>
+
+        <h2>写在最后</h2>
+        <p>
+          十件事摊在桌上，说不焦虑是假的。但整理完这张地图，至少看清了每件事站在哪一格：有的已经到站，有的在审稿的路上，有的才刚刚铺开。
+        </p>
+
+        <blockquote>
+          <p>地图的作用不是催你走快，</p>
+          <p>而是让你知道自己在哪。</p>
+        </blockquote>
+      </div>
+
+      <div class="footer">
+        © 2026 魏必治 · <a href="index.html">小站首页</a> · <a href="../projects.html">主站项目</a>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
