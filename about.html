@@ -1,108 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>About · Bizhi Wei</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="apple.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-cn="关于我 · 魏必治">About · Bizhi Wei</title>
+<meta name="description" content="Bizhi Wei, undergraduate medical student at Pu Ai Medical School, Shaoyang University, China. Academic CV and contact details.">
+<link rel="canonical" href="https://bizhi-wei.github.io/about.html">
+<meta property="og:title" content="About · Bizhi Wei">
+<meta property="og:description" content="Bizhi Wei, undergraduate medical student at Pu Ai Medical School, Shaoyang University, China. Academic CV and contact details.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='mark' viewBox='0 0 40 40' fill='none' stroke='teal' stroke-width='2.8' stroke-linecap='round' aria-hidden='true'%3E%3Cpath d='M12 4c0 19 16 12 16 32M18 4c0 16 16 10 16 29M6 34c0-12 6-11 6-16M12 36c0-7 5-10 5-12M25 12c2-1 3-4 3-8M30 16c3-3 4-7 4-10'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('bw-lang')==='zh')document.documentElement.lang='zh-CN'}catch(e){}</script>
+<link href="academic.css" rel="stylesheet">
+<script defer src="academic.js"></script>
 </head>
-<body>
-  <header class="chrome on">
-    <a class="mark" href="index.html">Bizhi Wei</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="posts.html">Notes</a>
-      <a href="about.html" class="here">About</a>
-      <a href="life/index.html">Life</a>
-    </nav>
-  </header>
-  <div class="lang" id="lang">
-    <button type="button" id="btn-en">EN</button>
-    <button type="button" id="btn-zh">中</button>
-  </div>
-
-  <main>
-    <section class="screen head">
-      <h1 class="fade-up" data-i18n="title">About</h1>
-      <p class="hint fade-up d1" data-i18n="sub">A short introduction.</p>
-    </section>
-
-    <section class="screen links-screen" style="min-height:auto;padding-top:0;padding-bottom:80px;align-items:center">
-      <div class="prose fade-up d1">
-        <p data-i18n="a1">I am Bizhi Wei, an undergraduate medical student at Pu Ai Medical School, Shaoyang University.</p>
-        <p data-i18n="a2">I care about vascular surgery questions, evidence synthesis, clinical databases, and whether a comparison is fair before I care about whether the p-value is small.</p>
-        <p data-i18n="a3">This site is a quiet academic profile. Longer personal writing lives on the life blog.</p>
-      </div>
-      <ul class="link-list fade-up d2">
-        <li>
-          <a href="mailto:15619056250wbz@gmail.com">
-            <span class="k">Email</span>
-            <span class="v">15619056250wbz@gmail.com</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://orcid.org/0009-0008-9481-3024" target="_blank" rel="noopener">
-            <span class="k">ORCID</span>
-            <span class="v">0009-0008-9481-3024</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/Bizhi-Wei" target="_blank" rel="noopener">
-            <span class="k">GitHub</span>
-            <span class="v">github.com/Bizhi-Wei</span>
-          </a>
-        </li>
-        <li>
-          <a href="life/index.html">
-            <span class="k" data-i18n="life">Life blog</span>
-            <span class="v" data-i18n="lifed">日常小站（中文）</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="foot"><span>© 2026 Bizhi Wei</span></footer>
-  <script src="nav.js"></script>
-  <script>
-    (function () {
-      var I18N = {
-        en: {
-          title: 'About', sub: 'A short introduction.',
-          a1: 'I am Bizhi Wei, an undergraduate medical student at Pu Ai Medical School, Shaoyang University.',
-          a2: 'I care about vascular surgery questions, evidence synthesis, clinical databases, and whether a comparison is fair before I care about whether the p-value is small.',
-          a3: 'This site is a quiet academic profile. Longer personal writing lives on the life blog.',
-          life: 'Life blog', lifed: 'Daily notes (Chinese)'
-        },
-        zh: {
-          title: '关于', sub: '简短介绍。',
-          a1: '我是魏必治，邵阳学院普爱医学院临床医学本科生。',
-          a2: '我关注血管外科问题、证据合成与临床数据库；比起 P 值是否显著，我更在意临床比较是否公平。',
-          a3: '这里是安静的学术档案。更长的生活化书写在生活博客。',
-          life: '生活博客', lifed: '日常小站'
-        }
-      };
-      var lang = 'en';
-      try { lang = localStorage.getItem('bw-lang') || 'en'; } catch (e) {}
-      function applyLang(l) {
-        var d = I18N[l] || I18N.en;
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          var k = el.getAttribute('data-i18n');
-          if (d[k]) el.textContent = d[k];
-        });
-        document.getElementById('btn-en').classList.toggle('active', l !== 'zh');
-        document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
-        document.title = (l === 'zh') ? '关于 · 魏必治' : 'About · Bizhi Wei';
-        try { localStorage.setItem('bw-lang', l); } catch (e) {}
-      }
-      document.getElementById('btn-en').onclick = function () { applyLang('en'); };
-      document.getElementById('btn-zh').onclick = function () { applyLang('zh'); };
-      applyLang(lang);
-    })();
-  </script>
-</body>
-</html>
+<body class="inside">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4c0 19 16 12 16 32M18 4c0 16 16 10 16 29M6 34c0-12 6-11 6-16M12 36c0-7 5-10 5-12M25 12c2-1 3-4 3-8M30 16c3-3 4-7 4-10"/></svg>Bizhi Wei</a>
+<nav id="nav" aria-label="Main"><a class="" href="index.html"><span lang="en">Home</span><span lang="zh-CN">首页</span></a><a class="" href="publications.html"><span lang="en">Publications</span><span lang="zh-CN">论文</span></a><a class="" href="projects.html"><span lang="en">Research</span><span lang="zh-CN">研究</span></a><a class="" href="service.html"><span lang="en">Service</span><span lang="zh-CN">学术服务</span></a><a class="" href="posts.html"><span lang="en">Notes</span><span lang="zh-CN">笔记</span></a><a class="" href="about.html" aria-current="page"><span lang="en">About</span><span lang="zh-CN">关于</span></a><a class="" href="life/index.html"><span lang="en">Life</span><span lang="zh-CN">生活</span></a></nav>
+<div class="tools"><button id="language" type="button"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav"><span lang="en">Menu</span><span lang="zh-CN">菜单</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button></div>
+</div></header>
+<main id="main"><div class="wrap"><h1><span lang="en">About</span><span lang="zh-CN">关于我</span></h1><div class="about"><div><p class="intro"><span lang="en">I’m Bizhi Wei, an undergraduate student in clinical medicine at Pu Ai Medical School, Shaoyang University, in Hunan, China.</span><span lang="zh-CN">我是魏必治，湖南邵阳学院普爱医学院临床医学本科生。</span></p><p><span lang="en">My interest in vascular surgery led me to a question about ruptured abdominal aortic aneurysms. When two operations appear to have different outcomes, how much of that difference reflects which patients received each operation?</span><span lang="zh-CN">对血管外科的兴趣让我开始研究破裂腹主动脉瘤。当两种术式的预后存在差异时，其中有多少来自接受手术的患者本身的差异？</span></p>
+<p><span lang="en">That question shapes how I read clinical studies and evaluate prediction models. I use evidence synthesis, intensive care databases and molecular docking benchmarks to study the limits of each comparison.</span><span lang="zh-CN">这个问题也影响了我阅读临床研究和评估预测模型的方式。我通过证据合成、重症数据库分析和分子对接基准测试，探索不同研究结论的适用范围。</span></p>
+<div class="actions"><a class="cv" href="Bizhi-Wei-CV.pdf" download><span lang="en">Download CV</span><span lang="zh-CN">下载简历</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="" href="service.html"><span lang="en">Academic service</span><span lang="zh-CN">学术服务</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></div><img src="images/profile.jpg" width="1706" height="1279" alt="Bizhi Wei at a vascular surgery conference"></div><section><div class="section-head"><h2><span lang="en">Contact</span><span lang="zh-CN">联系方式</span></h2></div><div class="links contact"><a class="" href="mailto:15619056250wbz@gmail.com">15619056250wbz@gmail.com<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="https://orcid.org/0009-0008-9481-3024" target="_blank" rel="noopener">ORCID · 0009-0008-9481-3024<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="https://github.com/Bizhi-Wei" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section></div></main>
+<footer><div class="wrap"><span>© 2026 Bizhi Wei</span><div class="links"><a class="" href="mailto:15619056250wbz@gmail.com"><span lang="en">Email</span><span lang="zh-CN">邮件</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="https://scholar.google.com/citations?user=nlQlZwEAAAAJ&amp;hl=ja" target="_blank" rel="noopener">Google Scholar<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="https://orcid.org/0009-0008-9481-3024" target="_blank" rel="noopener">ORCID<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="https://github.com/Bizhi-Wei" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="https://pubmed.ncbi.nlm.nih.gov/?term=42697311+OR+43241666" target="_blank" rel="noopener">PubMed<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></footer>
+</body></html>
