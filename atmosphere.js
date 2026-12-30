@@ -3,8 +3,20 @@
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var canvas = document.getElementById('stage');
       if(reduce || !canvas || window.innerWidth <= 730) return;
+      // Skip WebGL setup when the page opens at the vessel diagram.
+      if ('IntersectionObserver' in window) {
+        var firstView = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          firstView.disconnect();
+          startBackground();
+        });
+        firstView.observe(canvas);
+      } else {
+        startBackground();
+      }
+      function startBackground() {
       var renderer;
-      try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+      try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, failIfMajorPerformanceCaveat: true }); }
       catch { return; }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.setClearColor(0x000000, 0);
@@ -107,4 +119,5 @@
         if (prev && !paused) requestAnimationFrame(tick);
       }).observe(canvas);
       tick();
+      }
     })();

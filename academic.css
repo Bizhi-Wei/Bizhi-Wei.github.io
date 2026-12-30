@@ -202,3 +202,9 @@ blockquote{margin:0 0 21px;font:italic 21px/1.55 var(--serif);color:#665342;max-
 .personal .actions .primary{padding:0 10px}
 }
 @media(max-width:360px){.personal .actions .pub svg,.personal .profiles svg{display:none}.personal .actions{gap:10px}}
+
+#instrument figcaption{flex-wrap:wrap;justify-content:center;gap:8px 12px}
+.flow-toggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:70px;min-height:34px;padding:5px 10px;border-radius:20px;color:#076963;border:1px solid #b6d4d0;background:transparent;font:500 12px/1.25 var(--sans)}
+.flow-toggle:hover{background:#e7f5f1}
+@media(pointer:coarse){.flow-toggle{min-height:44px}}
+@media print{.flow-toggle{display:none}}
